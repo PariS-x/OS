@@ -133,40 +133,23 @@
         Mother of Things
     </footer>
 
-    <script>
-        const loginForm = document.getElementById('loginForm');
+   <script>
+    const loginForm = document.getElementById('loginForm');
 
-        async function handleLogin(event) {
-            // Prevent the default form submission (which reloads the page)
-            event.preventDefault(); 
+    function handleLogin(event) {
+        event.preventDefault();
 
-            const username = document.getElementById('username').value.trim();
-            const password = document.getElementById('password').value.trim();
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value.trim();
 
-            try {
-                const response = await fetch('/login', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json' 
-                    },
-                    body: JSON.stringify({ username, password }) 
-                });
-
-                const result = await response.json();
-
-                if (result.success) {
-                    window.location.href = result.redirect; 
-                } else {
-                    window.location.href = result.redirect; 
-                }
-
-            } catch (error) {
-                console.error('Login failed due to a server error:', error);
-                alert('Connection error. Try again.');
-            }
+        if (username === 'OS' && password === 'kernel') {
+            window.location.href = 'new_webpage.html';
+        } else {
+            window.location.href = 'accessdenied.html';
         }
+    }
 
-        loginForm.addEventListener('submit', handleLogin);
+    loginForm.addEventListener('submit', handleLogin);
     </script>
 </body>
 </html>
